@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomDesk | Customer Support Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">B</div>
+                <span>BloomDesk</span>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+                <button class="nav-link" data-page="inbox">✉ <span>Inbox</span><b class="nav-count">4</b></button>
+                <button class="nav-link" data-page="tickets">▤ <span>Tickets</span></button>
+                <button class="nav-link" data-page="customers">♙ <span>Customers</span></button>
+                <button class="nav-link" data-page="analytics">▥ <span>Analytics</span></button>
+            </nav>
+
+            <p class="menu-label settings-label">PREFERENCES</p>
+
+            <nav class="navigation">
+                <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">✦</div>
+                    <strong>Need some help?</strong>
+                    <p>Our support team is here for you.</p>
+                    <button id="helpBtn">Get support →</button>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                    <button id="logoutBtn" title="Log out">↗</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / <span id="breadcrumbPage">Dashboard</span></p>
+                    <h1 id="pageTitle">Good evening, Admin! 👋</h1>
+                </div>
+
+                <div class="top-actions">
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search anything...">
+                    </label>
+                    <button class="icon-button" id="themeBtn" title="Toggle theme">☾</button>
+                    <button class="icon-button notification" id="notificationBtn" title="Notifications">♧</button>
+                    <button class="primary-button" id="newTicketBtn">＋ New Ticket</button>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section class="page-section" id="dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="banner-tag">YOUR SUPPORT OVERVIEW</span>
+                        <h2>Make every customer feel valued.</h2>
+                        <p>Manage conversations, solve problems and build better customer relationships.</p>
+                        <button class="banner-button" id="startChatBtn">Start a conversation →</button>
+                    </div>
+                    <div class="banner-art">✦</div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Here is what's happening with your support team.</p>
+                    </div>
+                    <span class="date-label" id="todayDate"></span>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Tickets</span>
+                            <span class="stat-icon purple">▤</span>
+                        </div>
+                        <h2 id="totalTickets">128</h2>
+                        <p class="positive">↑ 12% <span>from last month</span></p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Open Tickets</span>
+                            <span class="stat-icon orange">◷</span>
+                        </div>
+                        <h2 id="openTickets">24</h2>
+                        <p class="neutral">Currently need attention</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Resolved Tickets</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <h2 id="resolvedTickets">96</h2>
+                        <p class="positive">↑ 8% <span>resolution rate</span></p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Customer Satisfaction</span>
+                            <span class="stat-icon pink">♡</span>
+                        </div>
+                        <h2>94.8%</h2>
+                        <p class="positive">↑ 4.2% <span>this month</span></p>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="panel tickets-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent Tickets</h2>
+                                <p>Keep track of customer requests.</p>
+                            </div>
+                            <button class="text-button" data-goto="tickets">View all →</button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Subject</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ticketTableBody">
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="mini-avatar purple-bg">S</span> Sarah</div></td>
+                                        <td>Payment issue</td>
+                                        <td><span class="priority high">High</span></td>
+                                        <td><span class="status open">Open</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="mini-avatar orange-bg">J</span> John</div></td>
+                                        <td>Order not delivered</td>
+                                        <td><span class="priority medium">Medium</span></td>
+                                        <td><span class="status progress">In Progress</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="mini-avatar green-bg">E</span> Emily</div></td>
+                                        <td>Account access</td>
+                                        <td><span class="priority low">Low</span></td>
+                                        <td><span class="status resolved">Resolved</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent Activity</h2>
+                                <p>Latest support updates.</p>
+                            </div>
+                        </div>
+                        <div class="activity-list" id="activityList">
+                            <div class="activity-item">
+                                <span class="activity-dot purple-dot"></span>
+                                <div><strong>New ticket received</strong><p>Sarah submitted a payment issue.</p><small>5 minutes ago</small></div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-dot green-dot"></span>
+                                <div><strong>Ticket resolved</strong><p>Emily's account issue was solved.</p><small>20 minutes ago</small></div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-dot orange-dot"></span>
+                                <div><strong>New customer message</strong><p>John replied to his ticket.</p><small>1 hour ago</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inbox -->
+            <section class="page-section hidden" id="inbox">
+                <div class="panel chat-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Customer Inbox</h2>
+                            <p>Chat with customers and help them quickly.</p>
+                        </div>
+                        <span class="status online">● Online</span>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message received">
+                            <div class="chat-avatar">S</div>
+                            <div><p>Hello! I need help with my recent order.</p><small>Sarah · 10:30 AM</small></div>
+                        </div>
+                        <div class="message sent">
+                            <div><p>Hello Sarah! I'd be happy to help. Could you share your order ID?</p><small>You · 10:31 AM</small></div>
+                        </div>
+                    </div>
+
+                    <form id="chatForm" class="chat-form">
+                        <input type="text" id="chatInput" placeholder="Type your message..." required>
+                        <button class="primary-button" type="submit">Send ➤</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Tickets -->
+            <section class="page-section hidden" id="tickets">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div><h2>All Tickets</h2><p>Manage and track customer support requests.</p></div>
+                        <button class="primary-button" id="ticketsNewBtn">＋ Create Ticket</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Customer</th><th>Subject</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="allTicketsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers -->
+            <section class="page-section hidden" id="customers">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div><h2>Customers</h2><p>Customer information and contact details.</p></div>
+                    </div>
+                    <div class="customer-cards">
+                        <div class="customer-card"><span class="mini-avatar purple-bg">S</span><div><strong>Sarah Johnson</strong><p>sarah@example.com</p></div></div>
+                        <div class="customer-card"><span class="mini-avatar orange-bg">J</span><div><strong>John Smith</strong><p>john@example.com</p></div></div>
+                        <div class="customer-card"><span class="mini-avatar green-bg">E</span><div><strong>Emily Brown</strong><p>emily@example.com</p></div></div>
+                        <div class="customer-card"><span class="mini-avatar pink-bg">M</span><div><strong>Michael Lee</strong><p>michael@example.com</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <section class="page-section hidden" id="analytics">
+                <div class="panel">
+                    <div class="panel-heading"><div><h2>Support Analytics</h2><p>Monitor your team's performance.</p></div></div>
+                    <div class="analytics-grid">
+                        <div class="analytics-card"><span>Resolution Rate</span><h2>94.8%</h2><div class="progress-bar"><span style="width:94.8%"></span></div></div>
+                        <div class="analytics-card"><span>Customer Satisfaction</span><h2>96%</h2><div class="progress-bar"><span style="width:96%"></span></div></div>
+                        <div class="analytics-card"><span>Response Rate</span><h2>89%</h2><div class="progress-bar"><span style="width:89%"></span></div></div>
+                    </div>
+                    <p class="analytics-note">These are sample demonstration statistics.</p>
+                </div>
+            </section>
+
+            <!-- Settings -->
+            <section class="page-section hidden" id="settings">
+                <div class="panel">
+                    <h2>Settings</h2>
+                    <p>Manage your dashboard preferences.</p>
+                    <div class="setting-row"><div><strong>Dark Mode</strong><p>Change the appearance of your dashboard.</p></div><button class="secondary-button" id="settingsThemeBtn">Toggle Theme</button></div>
+                    <div class="setting-row"><div><strong>Notifications</strong><p>Receive updates about new tickets.</p></div><button class="secondary-button" id="settingsNotifyBtn">Test Notification</button></div>
+                </div>
+            </section>
+
+            <footer>© 2026 BloomDesk. Built to make customer support better. ✦</footer>
+        </main>
+    </div>
+
+    <!-- Create Ticket Modal -->
+    <div class="modal-overlay hidden" id="ticketModal">
+        <div class="modal">
+            <button class="close-modal" id="closeModal">×</button>
+            <h2>Create a New Ticket</h2>
+            <p>Add a customer request to your support dashboard.</p>
+
+            <form id="ticketForm">
+                <label>Customer Name</label>
+                <input type="text" id="customerName" placeholder="Enter customer name" required>
+
+                <label>Issue / Subject</label>
+                <input type="text" id="ticketSubject" placeholder="Enter issue" required>
+
+                <label>Priority</label>
+                <select id="ticketPriority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <button class="primary-button full-button" type="submit">Create Ticket</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal login-modal">
+            <div class="brand login-brand"><div class="brand-icon">B</div><span>BloomDesk</span></div>
+            <h2>Welcome back!</h2>
+            <p>Sign in to your support dashboard.</p>
+            <form id="loginForm">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="admin@example.com" required>
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+                <button class="primary-button full-button" type="submit">Login →</button>
+            </form>
+            <small class="demo-note">Demo login: enter any valid email and password.</small>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
