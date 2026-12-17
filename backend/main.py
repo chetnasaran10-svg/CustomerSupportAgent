@@ -8,14 +8,20 @@ from dotenv import load_dotenv
 from hindsight_client import Hindsight
 
 from llm_engine import generate_support_response
-
+from fastapi.middleware.cors import CORSMiddleware
 # Load environment variables
 load_dotenv()
 
 app = FastAPI(
     title="Customer Support Memory Agent"
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # Hindsight connection
 hindsight = Hindsight(
     base_url=os.getenv("HINDSIGHT_BASE_URL"),

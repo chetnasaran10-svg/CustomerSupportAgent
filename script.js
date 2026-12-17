@@ -1,6 +1,6 @@
 
 // BloomDesk - Customer Support Agent
-// Frontend demonstration JavaScript
+// Connected with FastAPI, Groq AI and Hindsight Memory
 
 const $ = (id) => document.getElementById(id);
 
@@ -167,7 +167,6 @@ function renderTickets() {
         table.appendChild(row);
     });
 
-    // Resolve ticket buttons
     document.querySelectorAll(".resolve-ticket").forEach(button => {
         button.addEventListener("click", () => {
             const index = Number(button.dataset.index);
@@ -268,7 +267,7 @@ function addActivity(title, description) {
     activityList.prepend(item);
 }
 
-// Prevent HTML injection in user-provided text
+// Prevent HTML injection
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
@@ -279,8 +278,11 @@ function escapeHTML(value) {
     })[character]);
 }
 
-// Chat functionality
-$("chatForm").addEventListener("submit", (event) => {
+// ====================================
+// CHAT FUNCTIONALITY - REAL AI BACKEND
+// ====================================
+
+$("chatForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const input = $("chatInput");
@@ -291,14 +293,44 @@ $("chatForm").addEventListener("submit", (event) => {
     addChatMessage(message, "sent", "You");
     input.value = "";
 
-    // Demo response - replace with a real AI/backend API later
-    setTimeout(() => {
+    try {
+        const response = await fetch("http://127.0.0.1:8002/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                customer_id: "C101",
+                message: message
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Backend request failed: " + response.status);
+        }
+
+        const data = await response.json();
+
         addChatMessage(
-            "Thank you for contacting BloomDesk! Our support team will be happy to assist you. Could you please share more details?",
+            data.reply,
+            "received",
+            "AI Support Agent"
+        );
+
+        console.log("Intent:", data.intent);
+        console.log("Sentiment:", data.sentiment);
+        console.log("Memory:", data.memory_status);
+        console.log("Memories used:", data.memories_used);
+
+    } catch (error) {
+        console.error("Chat error:", error);
+
+        addChatMessage(
+            "Sorry, the AI service is currently unavailable. Please try again.",
             "received",
             "Support Agent"
         );
-    }, 800);
+    }
 });
 
 // Add a chat message
@@ -454,5 +486,5 @@ renderTickets();
 renderRecentTickets();
 updateTicketStats();
 
-// Open dashboard after successful demo login
+// Open dashboard
 showPage("dashboard");
