@@ -1,10 +1,14 @@
 
 import os
 import re
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from dotenv import load_dotenv
 from hindsight_client import Hindsight
+
+from llm_engine import generate_support_response
+
 # Load environment variables
 load_dotenv()
 
@@ -47,24 +51,16 @@ def health():
 @app.post("/chat")
 def chat(data: CustomerMessage):
 
-    try:
-        # Store customer message in Hindsight
-        hindsight.retain(
-            bank_id=BANK_ID,
-            content=(
-                f"Customer ID: {data.customer_id}\n"
-                f"Customer message: {data.message}"
-            ),
-            context="Customer support conversation"
-        )
+    # Step 1: Retrieve customer memories
+    previous_memories = []
+    memory_status = "Memory unavailable"
 
-        # Retrieve previous memories
+    try:
         memories = hindsight.recall(
             bank_id=BANK_ID,
             query=f"Previous support history for customer {data.customer_id}"
         )
 
-        # Filter memories for this customer
         previous_memories = [
             item.text
             for item in memories.results
@@ -75,15 +71,56 @@ def chat(data: CustomerMessage):
             )
         ]
 
-        return {
-            "customer_id": data.customer_id,
-            "customer_message": data.message,
-            "previous_memories": previous_memories,
-            "reply": "Your message has been received successfully!"
-        }
+        memory_status = "Memory retrieved successfully"
 
     except Exception as e:
+        print("HINDSIGHT RECALL ERROR:", repr(e))
+        memory_status = "Memory unavailable - Hindsight service error"
+
+    # Step 2: Generate AI response using Groq
+    try:
+        ai_result = generate_support_response(
+            customer_message=data.message,
+            customer={"customer_id": data.customer_id},
+            conversation_history=previous_memories,
+            hindsight_memories=previous_memories
+        )
+
+    except Exception as e:
+        print("GROQ ERROR:", repr(e))
         raise HTTPException(
             status_code=500,
-            detail="Memory service error. Please check backend logs."
+            detail="AI response generation failed"
         )
+
+    # Step 3: Store customer message and AI response in Hindsight
+    try:
+        hindsight.retain(
+            bank_id=BANK_ID,
+            content=(
+                f"Customer ID: {data.customer_id}\n"
+                f"Customer message: {data.message}\n"
+                f"AI response: {ai_result['reply']}\n"
+                f"Intent: {ai_result['intent']}\n"
+                f"Sentiment: {ai_result['sentiment']}"
+            ),
+            context="Customer support conversation"
+        )
+
+        if memory_status == "Memory retrieved successfully":
+            memory_status = "Memory retrieved and conversation stored"
+
+    except Exception as e:
+        print("HINDSIGHT RETAIN ERROR:", repr(e))
+        memory_status = "Memory unavailable - could not store conversation"
+
+    # Step 4: Return response
+    return {
+        "customer_id": data.customer_id,
+        "customer_message": data.message,
+        "reply": ai_result["reply"],
+        "intent": ai_result["intent"],
+        "sentiment": ai_result["sentiment"],
+        "memories_used": ai_result["memories_used"],
+        "memory_status": memory_status
+    }
