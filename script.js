@@ -294,7 +294,7 @@ $("chatForm").addEventListener("submit", async (event) => {
     input.value = "";
 
     try {
-        const response = await fetch("http://127.0.0.1:8002/chat", {
+        const response = await fetch("https://bloomdesk-backend.onrender.com/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
